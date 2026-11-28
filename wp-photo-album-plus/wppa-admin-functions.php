@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * gp admin functions
-* Version: 9.3.00.001
+* Version: 9.3.08.001
 *
 */
 
@@ -684,22 +684,20 @@ global $warning_given_small;
 		}
 
 		// If not dups allowed and its already here, quit
-		if ( wppa_get( 'nodups' ) || wppa_switch( 'void_dups' ) ) {
-			$exists = wppa_is_file_duplicate_photo( $filename, $alb );
-			if ( $exists ) {
-				if ( wppa_get( 'del-after-p' ) ) {
-					wppa_unlink( $file );
-					/* translators: photoname, albumname */
-					$msg = __( 'Photo %1$s already exists in album number %2$s. Removed from depot.', 'wp-photo-album-plus' );
-				}
-				else {
-					/* translators: photoname, albumname */
-					$msg = __( 'Photo %1$s already exists in album number %2$s.', 'wp-photo-album-plus' );
-				}
-				wppa_warning_message( sprintf( $msg, $name, $alb ) );
-				wppa_log( 'war', sprintf( $msg, $name, $alb ));
-				return false;
+		$exists = wppa_is_file_duplicate_photo( $filename, $alb );
+		if ( $exists ) {
+			if ( wppa_get( 'del-after-p' ) ) {
+				wppa_unlink( $file );
+				/* translators: photoname, albumname */
+				$msg = __( 'Photo %1$s already exists in album number %2$s. Removed from depot.', 'wp-photo-album-plus' );
 			}
+			else {
+				/* translators: photoname, albumname */
+				$msg = __( 'Photo %1$s already exists in album number %2$s.', 'wp-photo-album-plus' );
+			}
+			wppa_warning_message( sprintf( $msg, $name, $alb ) );
+			wppa_log( 'war', sprintf( $msg, $name, $alb ));
+			return false;
 		}
 
 		// Verify file exists

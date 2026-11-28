@@ -2,7 +2,7 @@
 /* wppa-ajax.php
 *
 * Functions used in ajax requests
-* Version: 9.3.07.001
+* Version: 9.3.08.001
 *
 */
 
@@ -2674,7 +2674,7 @@ global $wppa_defaults;
 
 						// Check for already exists
 						$exists = wppa_is_file_duplicate_photo( $photodata['filename'], $toalb );
-						if ( wppa_switch( 'void_dups' ) && $exists ) {
+						if ( $exists ) {
 
 							/* translators: file name, album id */
 							$txt = sprintf ( __( 'A photo with filename %1$s already exists in album %2$d.' , 'wp-photo-album-plus' ), $photodata['filename'], $toalb );
@@ -2716,7 +2716,7 @@ global $wppa_defaults;
 
 						// Check for already exists
 						$exists = wppa_is_file_duplicate_photo( $photodata['filename'], $toalb );
-						if ( wppa_switch( 'void_dups' ) && $exists ) {
+						if ( $exists ) {
 
 							/* translators: photo filename, album id */
 							$txt = sprintf( __( 'A photo with filename %1$s already exists in album %2$d.' , 'wp-photo-album-plus' ), $photodata['filename'], $toalb );

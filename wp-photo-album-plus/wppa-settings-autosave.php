@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * manage all options
-* version 9.3.06.001
+* version 9.3.08.001
 *
 */
 
@@ -8250,7 +8250,7 @@ global $wppa_hide_this;
 						$desc = __('Prevent the creation of duplicate photos.', 'wp-photo-album-plus' );
 						$help = __('If checked: uploading, importing, copying or moving photos to other albums will be prevented when the destination album already contains a photo with the same filename.', 'wp-photo-album-plus' );
 						$slug = 'wppa_void_dups';
-						$html = wppa_checkbox($slug);
+						$html = $security_no_disable;
 						wppa_setting_new($slug, 15, $name, $desc, $html, $help);
 
 						$name = __('Blacklist user', 'wp-photo-album-plus' );

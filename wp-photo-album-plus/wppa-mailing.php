@@ -4,7 +4,7 @@
 *
 * Contains mailing functions
 *
-* Version 9.3.00.002
+* Version 9.3.08.001
 *
 */
 
@@ -182,7 +182,7 @@ global $wpdb;
 
 			// Is this lock not older than 18 second?
 			if ( wppa_filetime( $lock_file ) >= ( time() - 18 ) ) {
-				wppa_log( 'Eml', '{span style="color:red;" }{b}CRON ERROR{/b}{/span} Duplicate cron process detected. Aborting {b}' . $type . '{/b}' . $log_args );
+				wppa_log( 'Eml', '{span style="color:red;" }{b}CRON ERROR{/b} Duplicate cron process detected. Aborting {b}' . $type . '{/b}' . $log_args );
 			}
 
 			// It's older, so it is a regular re-run, but unneeded

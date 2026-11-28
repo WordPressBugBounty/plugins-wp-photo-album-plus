@@ -558,7 +558,7 @@ global $wpdb;
 					if ( wppa_get( 'delete' ) ) {
 						wppa_unlink( $file, false );
 					}
-					$meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_caches WHERE filename = %s", str_replace( WPPA_CONTENT_PATH, '...', $file ) ) );
+					$meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_caches WHERE filename = %s", str_replace( WPPA_CONTENT_PATH, '...', $file ) ), ARRAY_A );
 					if ( ! $meta ) {
 						$meta['albums'] = '';
 						$meta['photos'] = '';

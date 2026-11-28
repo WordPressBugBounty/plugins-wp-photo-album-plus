@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains all indexing functions
-* Version: 9.2.01.003
+* Version: 9.3.08.001
 *
 *
 */
@@ -58,7 +58,7 @@ global $pcount;
 			// If this line does not exist yet, create it with only one album number as data
 			if ( ! $indexline ) {
 				wppa_create_index_entry( array( 'slug' => $word, 'albums' => $id ) );
-				wppa_log( 'idx', 'Adding index slug {b}{span style="color:darkred"}' . $word . '{/span}{/b} for album {b}' . $id . '{/b}' );
+				wppa_log( 'idx', 'Adding index slug {b}' . $word . '{/b} for album {b}' . $id . '{/b}' );
 				$words_added .= $word . ' ';
 			}
 
@@ -127,7 +127,7 @@ global $pcount;
 				// If this line does not exist yet, create it with only one album number as data
 				if ( ! $indexline ) {
 					wppa_create_index_entry( array( 'slug' => $word, 'photos' => $id ) );
-					wppa_log( 'idx', 'Adding index slug {b}{span style="color:darkred"}' . $word . '{/span}{/b} for photo {b}' . $id . '{/b}' );
+					wppa_log( 'idx', 'Adding index slug {b}' . $word . '{/b} for photo {b}' . $id . '{/b}' );
 					$words_added .= $word . ' ';
 				}
 

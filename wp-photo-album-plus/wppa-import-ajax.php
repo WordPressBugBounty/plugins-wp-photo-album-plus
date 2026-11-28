@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains the actual import functions
-* Version: 9.2.01.001
+* Version: 9.3.08.001
 *
 */
 
@@ -491,7 +491,7 @@ global $wppa_skip;
 		if ( is_numeric( $alb ) && $alb != 0 ) {
 
 			// Is it a dup and no dups?
-			if ( ( wppa_switch( 'void_dups' ) || wppa_get( 'nodups' ) ) && wppa_is_file_duplicate_photo( $name, $alb ) ) {
+			if ( wppa_is_file_duplicate_photo( $name, $alb ) ) {
 				$wppa_skip++;
 				wppa_log_skip( $name, 'duplicate not allowed' );
 				if ( wppa( 'is_remote' ) ) {

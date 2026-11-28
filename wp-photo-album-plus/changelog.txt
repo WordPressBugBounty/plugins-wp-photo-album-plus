@@ -1,5 +1,11 @@
 WP Photo Album Plus Changelog
 
+= 9.3.08 =
+
+* You will see no more duplicate IPTC or EXIF items at the frontend.
+* For security reasons it is no longer allowed to have duplicate items (filenames) in an album.
+* Various scurity fixes.
+
 = 9.3.07 =
 
 * Security fix related to ImageMagick, pointed to by Patchstack.

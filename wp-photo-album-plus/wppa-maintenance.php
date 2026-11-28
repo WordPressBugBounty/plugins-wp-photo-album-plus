@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains (not yet, but in the future maybe) all the maintenance routines
-* version 9.3.07.001
+* version 9.3.08.002
 *
 */
 
@@ -546,7 +546,7 @@ global $is_reschedule;
 						case 'wppa_remake_index_photos':
 							$wa = wppa_index_add( 'photo', $id, 'force' );
 							if ( $wa ) {
-								wppa_log( $logtype, 'Indexed photo {b}' . $id . '{/b} words added: {b}{span style="color:darkred"}' . $wa .  '{/span}{/b}');
+								wppa_log( $logtype, 'Indexed photo {b}' . $id . '{/b} words added: {b}' . $wa .  '{/b}');
 							}
 							break;
 
@@ -1095,17 +1095,17 @@ global $is_reschedule;
 
 						if ( strlen( $current_word ) < wppa_opt( 'search_min_length' ) ) {
 							wppa_del_row( $wpdb->wppa_index, 'slug', $current_word );
-							wppa_log( 'idx', '{b}wppa_cleanup_index{/b} removed word {b}{span style="color:darkred"}' . $current_word . '{/b} from index because it is too short' );
+							wppa_log( 'idx', '{b}wppa_cleanup_index{/b} removed word {b}' . $current_word . '{/b} from index because it is too short' );
 						}
 						if ( ! $index['photos'] && ! $index['albums'] ) {
 							wppa_del_row( $wpdb->wppa_index, 'slug', $current_word );
-							wppa_log( 'idx', '{b}wppa_cleanup_index{/b} removed word {b}{span style="color:darkred"}' . $current_word . '{/b} from index because it has no items' );
+							wppa_log( 'idx', '{b}wppa_cleanup_index{/b} removed word {b}' . $current_word . '{/b} from index because it has no items' );
 						}
 
 						else {
 							$albums 		= wppa_index_string_to_array( $indexes[$idx]['albums'] );
 
-							wppa_log( 'idx', 'Start cleanup index # ' . $indexes[$idx]['id'] . ' word {b}{span style="color:darkred"}' . $indexes[$idx]['slug'] . '{/b}' );
+							wppa_log( 'idx', 'Start cleanup index # ' . $indexes[$idx]['id'] . ' word {b}' . $indexes[$idx]['slug'] . '{/b}' );
 
 							if ( is_array( $albums ) ) foreach( array_keys( $albums ) as $aidx ) {
 
@@ -1120,7 +1120,7 @@ global $is_reschedule;
 									// If album gone, remove it from index
 									if ( ! wppa_album_exists( $alb ) ) {
 										unset( $albums[$aidx] );
-										wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $alb . ' from album index word {b}{span style="color:darkred"}' . $current_word . '{/span}{/b} because album vanished' );
+										wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $alb . ' from album index word {b}' . $current_word . '{/b} because album vanished' );
 										$didsome = true;
 									}
 
@@ -1129,7 +1129,7 @@ global $is_reschedule;
 										$words 	= wppa_index_raw_to_words( wppa_index_get_raw_album( $alb ) );
 										if ( ! in_array( $indexes[$idx]['slug'], $words ) ) {
 											unset( $albums[$aidx] );
-											wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $alb . ' from album index word {b}{span style="color:darkred"}' . $current_word . '{/span}{/b} because word no longer in album' );
+											wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $alb . ' from album index word {b}' . $current_word . '{/b} because word no longer in album' );
 											$didsome = true;
 										}
 										wppa_cache_album( 'invalidate', $alb );	// Prevent cache overflow
@@ -1163,7 +1163,7 @@ global $is_reschedule;
 									// If photo gone, remove it from index
 									if ( ! wppa_photo_exists( $pho ) ) {
 										unset( $photos[$pidx] );
-										wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $pho . ' from photo index word {b}{span style="color:darkred"}' . $current_word . '{/span}{/b} because photo vanished' );
+										wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $pho . ' from photo index word {b}' . $current_word . '{/b} because photo vanished' );
 										$didsome = true;
 									}
 
@@ -1172,7 +1172,7 @@ global $is_reschedule;
 										$words = wppa_index_raw_to_words( wppa_index_get_raw_photo( $pho ) );
 										if ( ! in_array( $indexes[$idx]['slug'], $words ) ) {
 											unset( $photos[$pidx] );
-											wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $pho . ' from photo index word {b}{span style="color:darkred"}' . $current_word . '{/span}{/b} because word no longer in photo' );
+											wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Removed ' . $pho . ' from photo index word {b}' . $current_word . '{/b} because word no longer in photo' );
 											$didsome = true;
 										}
 										wppa_cache_photo( 'invalidate' );	// Prevent cache overflow
@@ -1200,7 +1200,7 @@ global $is_reschedule;
 							$photos = wppa_index_array_to_string( $photos );
 							if ( $didsome ) {
 								wppa_update_index( $indexes[$idx]['id'], ['albums' => $albums, 'photos' => $photos] );
-								wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Updated index word {b}{span style="color:darkred"}' . $indexes[$idx]['slug'] . '{/span}{/b} with albums = ' . $albums . ' and photos = ' . $photos );
+								wppa_log( $logtype, '{b}wppa_cleanup_index{/b} Updated index word {b}' . $indexes[$idx]['slug'] . '{/b} with albums = ' . $albums . ' and photos = ' . $photos );
 							}
 						}
 						break;
@@ -1702,6 +1702,7 @@ global $wppa_log_file;
 				$data 	= str_replace( array( '{/span}', '{span' ), array( '</span>', '<span' ), $data );
 				$data 	= str_replace( array( "\n", '"}', '" }', '{}' ), array( '<br>', '">', ' ">', '<>' ), $data );
 				$data 	= str_replace( '\\', '', $data );
+				$data 	= wp_kses_post( $data );
 
 				$result .= $data;
 			}

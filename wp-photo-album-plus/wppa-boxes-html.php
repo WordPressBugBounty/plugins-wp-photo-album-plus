@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Various wppa boxes
-* Version 9.3.06.002
+* Version 9.3.08.001
 *
 */
 
@@ -4091,7 +4091,7 @@ global $wpdb;
 								class="wppa-comment-bquote"
 								style="padding:5px 0;margin:5px 0 0;width:98%;"
 								>' .
-								wp_kses_post( convert_smilies( $c ) ) . '
+								esc_html( esc_js( wp_kses_post( convert_smilies( $c ) ) ) ) . '
 							</blockquote>';
 
 							// Status approved
@@ -4657,22 +4657,19 @@ global $wppa_iptc_cache;
 
 			$count++;
 			$newtag = $iptcline['tag'];
-			if ( $newtag != $oldtag && $oldtag != '' ) $result .= '</td></tr>';	// Close previous line
-			if ( $newtag == $oldtag ) {
-				$result .= '; ';							// next item with same tag
-			}
-			else {
+			if ( $newtag != $oldtag ) { 		// Ignore dups
 				$result .= 	'
 				<tr style="border-bottom:0 none; border-top:0 none; border-left: 0 none; border-right: 0 none">
 					<td class="wppa-iptc-label wppa-box-text wppa-td" style="width:50%;text-align:right">' .
 						esc_js( wppa_translate( $label ) ) . '
 					</td>
 					<td class="wppa-iptc-value wppa-box-text wppa-td" style="width:50%;text-align:left">';
+						$result .= esc_js( wppa_sanitize_text( wppa_translate( $iptcline['description'], 'wp-photo-album-plus' ) ) ) . '
+					</td>
+				</tr>';
 			}
-			$result .= esc_js( wppa_sanitize_text( wppa_translate( $iptcline['description'], 'wp-photo-album-plus' ) ) );
 			$oldtag = $newtag;
 		}
-		if ( $oldtag != '' ) $result .= '</td></tr>';	// Close last line
 		$result .= '</tbody></table></div>';
 	}
 	if ( ! $count ) {
@@ -4758,6 +4755,7 @@ global $wppa_exif_cache;
 		$oldtag = '';
 		foreach ( $exifdata as $exifline ) {
 
+			$newtag = $exifline['tag'];
 			$default = 'default';
 			$label = '';
 			foreach ( $wppa_exif_labels as $exif_label ) {
@@ -4778,24 +4776,19 @@ global $wppa_exif_cache;
 
 			$count++;
 			$newtag = $exifline['tag'];
-			if ( $newtag != $oldtag && $oldtag != '' ) $result .= '</td></tr>';	// Close previous line
-			if ( $newtag == $oldtag ) {
-				$result .= '; ';							// next item with same tag
+			if ( $newtag != $oldtag ) { 		// Ignore dups
+				$result .=
+				'<tr style="border-bottom:0 none; border-top:0 none; border-left: 0 none; border-right: 0 none">
+					<td class="wppa-exif-label wppa-box-text wppa-td" style="width:50%;text-align:right">' .
+						esc_js( wppa_translate( rtrim( wppa_exif_tagname( $exifline['tag'], $brand ), " \n\r\t\v\0:" ) ) ) . '
+					</td>
+					<td class="wppa-exif-value wppa-box-text wppa-td" style="width:50%;text-align:left">' .
+						esc_js( $exifline['f_description'] ) . '
+					</td>
+				</tr>';
 			}
-			else {
-				$result .= 	'<tr style="border-bottom:0 none; border-top:0 none; border-left: 0 none; border-right: 0 none">' .
-							'<td class="wppa-exif-label wppa-box-text wppa-td" style="width:50%;text-align:right">';
-
-				$label = rtrim( wppa_exif_tagname( $exifline['tag'], $brand ), " \n\r\t\v\0:" );
-
-				$result .= esc_js( wppa_translate( $label ) );
-
-				$result .= '</td><td class="wppa-exif-value wppa-box-text wppa-td" style="width:50%;text-align:left">';
-			}
-			$result .= esc_js( $exifline['f_description'] );
 			$oldtag = $newtag;
 		}
-		if ( $oldtag != '' ) $result .= '</td></tr>';	// Close last line
 		$result .= '</tbody></table></div>';
 	}
 	if ( ! $count ) {

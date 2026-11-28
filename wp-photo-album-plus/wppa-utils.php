@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level utility routines
-* Version: 9.3.07.001
+* Version: 9.3.08.002
 *
 */
 
@@ -1719,15 +1719,18 @@ static $repeat_count;
 	// Debug mode on?
 	$dbg = wppa_switch( 'enable_debug' );
 
-	if ( wppa_switch( 'enable_ext_logging' ) ) {
-		$msg = '{b}'.$wppa_current_shortcode . '{/b} ' . $msg;
-	}
-
 	// Sanitize message
 	$msg = wp_strip_all_tags( $msg );
 	$msg = wppa_nl2sp( $msg );
 	$msg = htmlspecialchars( $msg );
 	$msg = str_replace( 'style=&quot;color:darkred&quot;', 'style="color:darkred"', $msg );
+
+	if ( wppa_switch( 'enable_ext_logging' ) ) {
+		$msg = '{b}' . esc_html( $wppa_current_shortcode ) . '{/b} ' . esc_html( $msg );
+	}
+	else {
+		$msg = wppa_alphadec( $msg, [], true );
+	}
 
 	// Test for recursive logging
 	if ( $busy ) {
@@ -1940,7 +1943,7 @@ static $repeat_count;
 		$msg .= ' related shortcode: ' . $wppa_current_shortcode;
 	}
 	$msg .= $traceline;
-	array_push( $contents, '{b}'.$type.'{/b}: on:'.wppa_local_date( 'd.m.Y H:i:s', time()).': '.wppa_get_user().' ('.getmypid().'): '.$msg. "\n" );
+	array_push( $contents, '{b}'.$type.'{/b}: on:'.wppa_local_date( 'd.m.Y H:i:s', time()).': '.wppa_get_user().' ('.getmypid().'): '.wp_kses_post($msg). "\n" );
 
 	// Log url
 	if ( $url && $dbg ) {
@@ -6590,4 +6593,48 @@ function wppa_is_item_downloadable( $id ) {
 	$may = in_array( $album, $albums );
 
 	return $may;
+}
+
+// Sanitize string to contain only a--z A--Z 0--9 # $ , . - _
+function wppa_alphadec( $string, $extra = '', $indicate = false ) {
+static $allowed_dflt;
+static $allowed_extra;
+
+	if ( is_array( $string ) ) {
+		wppa_log('err', 'wppa_alpgadec() called with an array' );
+		return '';
+	}
+
+	if ( ! $allowed_dflt ) {
+		$allowed_dflt = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',
+						 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
+						 '0','1','2','3','4','5','6','7','8','9'];
+		$allowed_extra = ['-','_','#','$','@',',','.',' '];
+	}
+
+	$check_against = $allowed_dflt;
+	if ( $extra != 'strict' ) {
+		$check_against = array_merge( $check_against, $allowed_extra );
+	}
+	if ( is_array( $extra ) ) {
+		$check_against = array_merge( $check_against, $extra );
+	}
+
+	$result = '';
+	$len = strlen( $string );
+	if ( $len ) {
+		$idx = 0;
+		while ( $idx < $len ) {
+			$char = substr( $string, $idx, 1 );
+			if ( in_array( $char, $check_against ) ) {
+				$result .= $char;
+			}
+			elseif ( $indicate ) {
+				$result .= '*';
+			}
+			$idx++;
+		}
+	}
+
+	return $result;
 }

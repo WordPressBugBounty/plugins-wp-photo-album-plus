@@ -2,7 +2,7 @@
 /* wppa-tinymce-shortcodes.php
 * Pachkage: wp-photo-album-plus
 *
-* Version 9.2.01.001
+* Version 9.3.08.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -339,7 +339,7 @@ global $wpdb;
 						<option value="#me">-- ' . __( 'The logged in visitor', 'wp-photo-album-plus' ) . ' --</option>';
 						$users = wppa_get_users();
 						if ( $users ) foreach ( $users as $user ) {
-							$result .= '<option value="' . $user['user_login'] . '">' . $user['display_name'] . '</option>';
+							$result .= '<option value="' . esc_attr( $user['user_login'] ) . '">' . esc_html( $user['display_name'] ) . '</option>';
 						}
 						else {	// Too many
 							$result .= '<option value="xxx">-- ' . __( 'Too many users, edit manually', 'wp-photo-album-plus' ) . ' --</option>';

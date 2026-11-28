@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Various functions
-* Version: 9.3.07.001
+* Version: 9.3.08.001
 *
 */
 
@@ -3729,8 +3729,8 @@ function wppa_container_wrapper( $key ) {
 			wppa_out( '
 				<div
 					id="wppa-container-wrapper-' . wppa( 'mocc' ) . '"
-					class="' . $class . ' ' . wppa( 'container-wrapper-class' ) . '"
-					style="' . wppa_get_container_wrapper_style() . '"
+					class="' . esc_attr( $class . ' ' . wppa( 'container-wrapper-class' ) ) . '"
+					style="' . esc_attr( wppa_get_container_wrapper_style() ) . '"
 					>' );
 			break;
 		case 'close':
@@ -5213,12 +5213,10 @@ global $wppa_alert;
 		}
 
 		// Check for already exists
-		if ( wppa_switch( 'void_dups' ) ) {
-			if ( wppa_is_file_duplicate_photo( wppa_sanitize_file_name( $file['name'] ), $alb ) ) {
-				/* translators: filename */
-				$wppa_alert .= esc_js( sprintf( __( 'Uploaded file %s already exists in this album.', 'wp-photo-album-plus' ), wppa_sanitize_file_name( $file['name'] ) ) );
-				return false;
-			}
+		if ( wppa_is_file_duplicate_photo( wppa_sanitize_file_name( $file['name'] ), $alb ) ) {
+			/* translators: filename */
+			$wppa_alert .= esc_js( sprintf( __( 'Uploaded file %s already exists in this album.', 'wp-photo-album-plus' ), wppa_sanitize_file_name( $file['name'] ) ) );
+			return false;
 		}
 
 		// Find extension from mimetype

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains functions for sanitizing and formatting user input
-* Version: 9.3.07.001
+* Version: 9.3.08.002
 *
 */
 
@@ -172,7 +172,6 @@ function wppa_get_get_filter( $name ) {
 			break;
 
 		// Html
-		case 'comment':
 		case 'upn-description':
 		case 'user-desc': 		// Desc by user during fe upload
 		case 'albumeditdesc': 	// Fe album desc
@@ -215,6 +214,14 @@ function wppa_get_get_filter( $name ) {
 		case 'tab':
 		case 'edit-id':
 		case 'item':
+		case 'switchto':
+		case 'wppalocale':
+		case 'comname':
+		case 'comemail':
+		case 'comment-status':
+		case 'upn-name':
+		case 'watermark-file':
+		case 'watermark-pos':
 			$result = 'alpha';
 			break;
 
@@ -357,7 +364,7 @@ function wppa_get( $xname, $default = false, $filter = false, $strict = false ) 
 			break;
 
 		case 'post':
-			return isset( $_REQUEST[$key] ) ? wp_kses_post( ( str_replace( '%26', '&', wp_unslash( $_REQUEST[$key] ) ) ) ) : $default;
+			return isset( $_REQUEST[$key] ) ? wp_kses_post( wp_unslash( $_REQUEST[$key] ) ) : $default;
 			break;
 
 		case 'html':
@@ -434,7 +441,7 @@ function wppa_get( $xname, $default = false, $filter = false, $strict = false ) 
 
 		case 'alpha':
 			$value = isset( $_REQUEST[$key] ) ? sanitize_text_field( wp_unslash( $_REQUEST[$key] ) ) : '';
-			$value = str_replace( ["'", '"'], '', $value );
+			$value = wppa_alphadec( $value );
 			return $value;
 			break;
 

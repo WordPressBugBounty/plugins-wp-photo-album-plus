@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains common upload functions
-* Version: 9.3.00.001
+* Version: 9.3.08.001
 *
 */
 
@@ -112,16 +112,8 @@ global $wppa_supported_document_extensions;
 	// Check against duplicate files
 	if ( $new_type == 'image' || $new_type == 'document' ) {
 		if ( $ext_type == $new_type ) {
-			if ( wppa_switch( 'void_dups' ) ) {
-				/* translators: filename */
-				wppa_upload_common_ok( sprintf( __( 'Item %s already exists in this album and will be overwritten', 'wp-photo-album-plus' ), $file['name'] ), $from );
-			}
-			else {
-
-				// Forget its a dup
-				$ext_type 	= '';
-				$ext_id 	= false;
-			}
+			/* translators: filename */
+			wppa_upload_common_ok( sprintf( __( 'Item %s already exists in this album and will be overwritten', 'wp-photo-album-plus' ), $file['name'] ), $from );
 		}
 	}
 

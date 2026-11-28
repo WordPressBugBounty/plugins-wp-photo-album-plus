@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * edit and delete photos
-* Version: 9.3.03.002
+* Version: 9.3.08.001
 *
 */
 
@@ -3339,15 +3339,16 @@ function wppa_album_photos_bulk( $album, $page_1 = false ) {
 							if ( $newalb ) {
 								$photo = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE id = %d", $id ), ARRAY_A );
 								wppa_echo( wppa_show_query( true ) );
-								if ( wppa_switch( 'void_dups' ) ) {	// Check for already exists
-									$exists = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->wppa_photos WHERE filename = %s AND album = %d", $photo['filename'], $newalb ) );
-									wppa_echo( wppa_show_query( true ) );
-									if ( $exists ) {	// Already exists
-										/* translators: filename, albumname */
-										wppa_error_message ( sprintf ( __( 'A photo with filename %1$s already exists in album %2$s.' , 'wp-photo-album-plus' ), $photo['filename'], $newalb ) );
-										$skip = true;
-									}
+
+								// Check for already exists
+								$exists = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->wppa_photos WHERE filename = %s AND album = %d", $photo['filename'], $newalb ) );
+								wppa_echo( wppa_show_query( true ) );
+								if ( $exists ) {	// Already exists
+									/* translators: filename, albumname */
+									wppa_error_message ( sprintf ( __( 'A photo with filename %1$s already exists in album %2$s.' , 'wp-photo-album-plus' ), $photo['filename'], $newalb ) );
+									$skip = true;
 								}
+
 								if ( ! $skip ) {
 									wppa_invalidate_treecounts( $photo['album'] );		// Current album
 									wppa_invalidate_treecounts( $newalb );				// New album
@@ -3361,14 +3362,15 @@ function wppa_album_photos_bulk( $album, $page_1 = false ) {
 							if ( $newalb ) {
 								$photo = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE id = %d", $id ), ARRAY_A );
 								wppa_echo( wppa_show_query( true ) );
-								if ( wppa_switch( 'void_dups' ) ) {	// Check for already exists
-									$exists = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->wppa_photos WHERE filename = %s AND album = %d", $photo['filename'], $newalb ) );
-									if ( $exists ) {	// Already exists
-										/* translators: filename, albumname */
-										wppa_error_message ( sprintf ( __( 'A photo with filename %1$s already exists in album %2$s.' , 'wp-photo-album-plus' ), $photo['filename'], $newalb ) );
-										$skip = true;
-									}
+
+								// Check for already exists
+								$exists = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $wpdb->wppa_photos WHERE filename = %s AND album = %d", $photo['filename'], $newalb ) );
+								if ( $exists ) {	// Already exists
+									/* translators: filename, albumname */
+									wppa_error_message ( sprintf ( __( 'A photo with filename %1$s already exists in album %2$s.' , 'wp-photo-album-plus' ), $photo['filename'], $newalb ) );
+									$skip = true;
 								}
+
 								if ( ! $skip ) {
 									wppa_copy_photo( $id, $newalb );
 									wppa_invalidate_treecounts( $newalb );

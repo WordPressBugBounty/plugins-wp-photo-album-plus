@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * get the albums via shortcode handler
-* Version: 9.3.07.001
+* Version: 9.3.08.001
 *
 */
 
@@ -168,7 +168,7 @@ global $wppa_after_smx;
 	$wppa['portrait'] 	= $atts['portrait'];
 	$wppa['anon'] 		= $atts['anon'];
 	$wppa['meonly'] 	= $atts['meonly'];
-	$wppa['container-wrapper-class'] = $atts['class'];
+	$wppa['container-wrapper-class'] = wppa_alphadec( $atts['class'] );
 	$wppa['targetmocc'] = $atts['targetmocc'];
 	$wppa['is_random']  	= $atts['random'];
 	$wppa['max'] 		= $atts['max'];
@@ -682,7 +682,7 @@ global $wppa_after_smx;
 			break;
 
 		default:
-			wppa_log( 'Err', 'Invalid type: ' . htmlentities( $atts['type'] ) . ' in wppa shortcode ' . $wppa_current_shortcode );
+			wppa_log( 'Err', 'Invalid type: ' . $atts['type'] . ' in wppa shortcode ' . $wppa_current_shortcode );
 			return '';
 	}
 

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains all the import pages and functions
-* Version 9.3.00.002
+* Version 9.3.08.001
 *
 */
 
@@ -521,12 +521,8 @@ global $wppa_import_errors;
 					wppa_import_header_check( 'cre-album', __( 'Import into album', 'wp-photo-album-plus' ) . ' ' . $src, ' value="' . esc_attr( $src ) . '"' );
 				}
 				wppa_import_header_check( 'wppa-update', __( 'Update existing photos', 'wp-photo-album-plus' ) );
-				if ( wppa_switch( 'void_dups' ) ) {
-					wppa_echo( '<input type="hidden" id="wppa-nodups" name="wppa-nodups" value="1" />' );
-				}
-				else {
-					wppa_import_header_check( 'wppa-nodups', __( 'Do not create duplicates', 'wp-photo-album-plus' ) );
-				}
+				wppa_echo( '<input type="hidden" id="wppa-nodups" name="wppa-nodups" value="1" />' );
+
 				if ( wppa_switch( 'import_preview' ) ) {
 					wppa_import_header_check( 'wppa-zoom', __( 'Zoom previews', 'wp-photo-album-plus' ) );
 				}

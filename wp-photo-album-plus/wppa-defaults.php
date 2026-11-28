@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains default settings
-* version 9.3.06.001
+* version 9.3.08.001
 *
 */
 
@@ -846,7 +846,6 @@ horizrailenabled:false,";
 						'wppa_user_destroy_on' 			=> 'no',
 						'wppa_upload_frontend_minsize' 	=> 0,
 						'wppa_upload_frontend_maxsize' 	=> 0,
-						'wppa_void_dups' 				=> 'no',
 						'wppa_fe_alert' 				=> 'all',
 						'wppa_fe_upload_max_albums' 	=> 500, 	// VII-B13
 

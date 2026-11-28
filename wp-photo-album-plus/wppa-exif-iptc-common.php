@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * exif and iptc common functions
-* Version: 9.3.05.002
+* Version: 9.3.08.001
 *
 *
 */
@@ -61,10 +61,7 @@ global $wppa_iptc_cache;
 				}
 			}
 
-			if ( $prevtag == $tag ) {			// add a next item for this tag
-				$combined .= ', '.htmlspecialchars( wp_strip_all_tags( $iptcline['description'] ) );
-			}
-			else { 							// first item of this tag
+			if ( $prevtag != $tag ) {			// Ignore dups
 				if ( $combined ) { 			// Process if required
 					$temp = str_replace( $prevtag, $combined, $temp );
 				}
@@ -146,10 +143,7 @@ global $wppa_exif_cache;
 		foreach ( $exifdata as $exifline ) {
 
 			$tag = $exifline['tag'];
-			if ( $prevtag == $tag ) {			// add a next item for this tag
-				$combined .= ', ' . wppa_format_exif( $tag, $exifline['description'] );
-			}
-			else { 							// first item of this tag
+			if ( $prevtag != $tag ) {			// Ignore dups
 				if ( $combined ) { 			// Process if required
 					$temp = str_replace( $prevtag, $combined, $temp );
 				}

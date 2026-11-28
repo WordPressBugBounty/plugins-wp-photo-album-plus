@@ -3,9 +3,9 @@ Contributors: opajaap
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=OpaJaap@OpaJaap.nl&item_name=WP-Photo-Album-Plus&item_number=Support-Open-Source&currency_code=USD&lc=US
 Tags: photo, video, audio, pdf, lightbox
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 9.3.07.003
+Stable tag: 9.3.08.002
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 

@@ -102,7 +102,7 @@ jQuery(function(){
 	xmlhttp.send();
 	xmlhttp.onreadystatechange=function() {
 		if  (xmlhttp.readyState == 4 && xmlhttp.status!=404 ) {
-			var formtext = wppaEntityDecode(xmlhttp.responseText);
+			var formtext = xmlhttp.responseText;
 
 			var form = jQuery(formtext);
 
