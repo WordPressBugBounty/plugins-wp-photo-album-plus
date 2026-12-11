@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * display a slideshow in the sidebar
-* Version: 9.2.01.001
+* Version: 9.3.09.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -115,7 +115,8 @@ class SlideshowWidget extends WP_Widget {
 
 				// Nothing left after stripping. quit
 				wppa( 'in_widget', false );
-				return;
+				$widget_content .= 'no album';
+//				return;
 			}
 
 			// Show text below the slideshow
@@ -139,7 +140,7 @@ class SlideshowWidget extends WP_Widget {
 		}
 		$result .= $widget_content . $after_widget;
 
-		wppa_echo( $result, ['needjs' => true] );
+	/*	wppa_  */ echo( $result ); //, ['needjs' => true] );
 		wppa_echo( wppa_widget_timer( 'show', $widget_title ) );
 
 		// Cache?

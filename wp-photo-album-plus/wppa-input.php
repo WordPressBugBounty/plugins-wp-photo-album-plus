@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains functions for sanitizing and formatting user input
-* Version: 9.3.08.002
+* Version: 9.3.09.001
 *
 */
 
@@ -369,7 +369,9 @@ function wppa_get( $xname, $default = false, $filter = false, $strict = false ) 
 
 		case 'html':
 		case 'custom':
-			return isset( $_REQUEST[$key] ) ? wp_kses_post( $_REQUEST[$key] ) : $default;
+			$result = isset( $_REQUEST[$key] ) ? wp_kses_post( wp_unslash( $_REQUEST[$key] ) ) : $default;
+			while ( strpos( $result, '\\' ) !== false ) $result = wp_unslash( $result ); // wp_unslash() strips only one from multiple slashes
+			return $result;
 			break;
 
 		case 'tagcat':

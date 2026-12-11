@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level utility routines
-* Version: 9.3.08.002
+* Version: 9.3.09.001
 *
 */
 
@@ -5256,8 +5256,8 @@ function wppa_compress_html( $txt, $keeplinebreaks = false ) {
 	}
 
 	// Now do the other compressions
-	$from = 	array( 	"> <", "<ul></ul>", "<!--",   '" >', '&amp;', 'style=" ', '"/>',  ' style=""', 'px;', '/>' );
-	$to = 		array(	"><",  "",          "\n<!--", '">',  '&',     'style="',  '" />', ' ',          'px;', '>'  );
+	$from = 	array( 	"> <", "<ul></ul>", "<!--",   '" >', 'style=" ', '"/>',  ' style=""', 'px;', '/>' );
+	$to = 		array(	"><",  "",          "\n<!--", '">',  'style="',  '" />', ' ',          'px;', '>'  );
 
 	$result = str_replace( $from, $to, $result );
 

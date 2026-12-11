@@ -2,7 +2,7 @@
 //
 // conatins common vars and functions
 //
-wppaJsUtilsVersion = '9.1.12.002';
+wppaJsUtilsVersion = '9.3.09.001';
 
 // Handle animation dependant of setting for mobile
 function wppaAnimate( selector, properties, duration, easing, complete ) {
@@ -693,4 +693,19 @@ function wppaScreenHeight() {
 	*/
 	var result = window.innerHeight // screen.height;
 	return result;
+}
+
+var wppaToggleTimers = [];
+function wppaToggleShow( elmId, time, offOnly ) {
+
+	clearTimeout( wppaToggleTimers[elmId] );
+	if ( jQuery( '#'+elmId ).css('display') == 'none' && ! offOnly ) {
+		jQuery( '#'+elmId ).show();
+		if ( time ) {
+			wppaToggleTimers[elmId] = setTimeout( function(){ wppaToggleShow(elmId,0,1) }, time );
+		}
+	}
+	else {
+		jQuery( '#'+elmId ).hide();
+	}
 }

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Various wppa boxes
-* Version 9.3.08.001
+* Version 9.3.09.001
 *
 */
 
@@ -280,20 +280,33 @@ global $wpdb;
 						<td class="wppa-contest-table-rater" >';
 							foreach( $ratings as $rating ) {
 								if ( wppa_contest_display_comment( $id, $rating['userid'] ) ) {
-									$comment = $wpdb->get_var( $wpdb->prepare( "SELECT comment FROM $wpdb->wppa_comments WHERE photo = %d AND userid = %d LIMIT 1", $id, $rating['userid'] ) );
+									$comments = $wpdb->get_col( $wpdb->prepare( "SELECT comment FROM $wpdb->wppa_comments WHERE photo = %d AND userid = %d", $id, $rating['userid'] ) );
 									wppa_show_query();
+									if ( is_array( $comments ) ) {
+										$comment = implode( '<hr>', $comments );
+									}
+									else $comment = $comments;
 								}
 								else {
 									$comment = '';
 								}
 								if ( $comment ) {
+									$username = wppa_get_user_by( 'id', $rating['userid'], false )->display_name;
 									$result .= '
 									<a
-										title="' . esc_attr( $comment ) . '"
+										title="' . esc_attr( sprintf( __( '%s wrote...', 'wp-photo-album-plus' ), $username ) ) . '"
 										style="cursor:pointer"
-										onclick="alert(\'' . esc_js( $comment ) . '\')"
-										>' . wppa_get_user_by( 'id', $rating['userid'], false )->display_name . '
+										onclick="wppaToggleShow(\'wppa-c-'.$id.'-'.$rating['userid'].'\',5000)"
+										>' . $username . '
 									</a>
+									<div id="wppa-c-'.$id.'-'.$rating['userid'].'" style="display:none;">
+										<fieldset class="wppa-fieldset" style="border:1px solid black">
+											<legend class="wppa-legend">' .
+												sprintf( __( '%s wrote...', 'wp-photo-album-plus' ), $username ) . '
+											</legend>' .
+											wp_kses_post( convert_smilies( $comment ) ). '
+										</fieldset>
+									</div>
 									<br>';
 								}
 								else {

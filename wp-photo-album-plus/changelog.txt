@@ -1,5 +1,10 @@
 WP Photo Album Plus Changelog
 
+= 9.3.09 =
+
+* Fixed a problem where albums could not be founf when the cryptic code starts with a zero (0).
+* Fixed 2 security issues.
+
 = 9.3.08 =
 
 * You will see no more duplicate IPTC or EXIF items at the frontend.

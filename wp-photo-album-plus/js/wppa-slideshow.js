@@ -3,7 +3,7 @@
 // Contains slideshow modules
 // Dependancies: wppa.js and default wp $ library
 //
-var wppaJsSlideshowVersion = '9.3.06.001';
+var wppaJsSlideshowVersion = '9.3.09.001';
 var wppaHasControlbar = false;
 
 // This is an entrypoint to load the slide data
@@ -49,7 +49,7 @@ function wppaStoreSlideInfo(
 
 	var cursor;
 
-	desc = wppaRepairScriptTags( desc );
+//	desc = wppaRepairScriptTags( desc );
 
 	if ( ! _wppaSlides[mocc] || '0' == id ) {	// First or next page
 		_wppaSlides[mocc] = [];
@@ -2359,7 +2359,7 @@ function _wppaShowMetaData( mocc, key ) {
 	// What to do when the slideshow is running
 	else {	// Slideshow is running
 		if ( key != 'show' ) {
-		
+
 			// SM box
 			if ( wppaShareHideWhenRunning ) {
 				jQuery( '#wppa-share-'+mocc ).css( 'display', 'none' );

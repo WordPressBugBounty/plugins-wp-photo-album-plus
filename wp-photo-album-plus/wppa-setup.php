@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains all the setup stuff
-* Version 9.3.07.001
+* Version 9.3.09.001
 *
 */
 
@@ -39,7 +39,7 @@ global $wppa_cron_maintenance_slugs;
 	$old_rev = wppa_get_option( 'wppa_revision', 100 );
 
 	if ( $old_rev == $wppa_revno && ! $force ) return; // Nothing to do here
-	
+
 	delete_option( 'wppa-set' );
 
 	$wppa_error = false;	// Init no error
@@ -403,6 +403,20 @@ global $wppa_cron_maintenance_slugs;
 			$from 		= WPPA_PATH . '/img/album.jpg';
 			$to 		= WPPA_UPLOAD_PATH . '/icons/album.jpg';
 			wppa_copy( $from, $to );
+		}
+
+		if ( $old_rev <= '9308002' ) {
+			$phos = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM $wpdb->wppa_photos WHERE crypt LIKE %s", '%' . $wpdb->esc_like( '0' ) ) );
+			wppa_log( 'misc', count( $phos ) . ' photos found with crypt like 0...' );
+			if ( $phos ) foreach( $phos as $id ) {
+				wppa_update_photo( $id, ['crypt' => wppa_get_unique_crypt()] );
+			}
+
+			$albs = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM $wpdb->wppa_albums WHERE crypt LIKE %s", '%' . $wpdb->esc_like( '0' ) ) );
+			wppa_log( 'misc', count( $albs ) . ' albums found with crypt like 0...' );
+			if ( $albs ) foreach( $albs as $id ) {
+				wppa_update_album( $id, ['crypt' => wppa_get_unique_crypt()] );
+			}
 		}
 	}
 

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains all ecryption/decryption logic
-* Version 9.3.07.001
+* Version 9.3.09.001
 *
 */
 
@@ -11,10 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) exit();
 
 // Find a unique crypt
 function wppa_get_unique_crypt() {
-global $wpdb;
 
-	$result = 0;
-	while ( wppa_is_int( $result ) ) {
+	$result = '0';
+	while ( wppa_is_int( $result ) || substr( $result, 0, 1 ) == '0' ) {
 		$result = substr( md5( microtime( true ) ), wp_rand( 0, 16 ), 16 );
 	}
 	return $result;
