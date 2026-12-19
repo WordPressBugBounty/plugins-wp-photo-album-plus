@@ -1,5 +1,11 @@
 WP Photo Album Plus Changelog
 
+= 9.3.10 =
+
+* Slideshow widgets did not work since wp 7.2. Fixed.
+* Lasten widget and topten widgets generated errors dependant of configuration.
+* Security fix.
+
 = 9.3.09 =
 
 * Fixed a problem where albums could not be founf when the cryptic code starts with a zero (0).

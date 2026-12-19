@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level utility routines
-* Version: 9.3.09.001
+* Version: 9.3.10.001
 *
 */
 
@@ -2957,8 +2957,10 @@ function wppa_sanitize_file_name( $file, $check_length = true ) {
 
 // Create a html safe photo name from a filename. May be a pathname
 function wppa_sanitize_photo_name( $file ) {
-	$result = htmlspecialchars( wp_strip_all_tags( stripslashes( basename( $file ) ) ) );
-	$result = str_replace( array('[img', '[a ', '[br ', '[/a]'), '', $result );
+
+//	$result = htmlspecialchars( wp_strip_all_tags( stripslashes( basename( $file ) ) ) );
+	$result = wppa_alphadec( $file, ['all'] );
+
 	$maxlen = wppa_opt( 'max_photoname_length' );
 	if ( $maxlen && strlen( $result ) > $maxlen ) {
 		$result = wppa_strip_ext( $result ); // First remove any possible file-extension
@@ -6596,44 +6598,89 @@ function wppa_is_item_downloadable( $id ) {
 }
 
 // Sanitize string to contain only a--z A--Z 0--9 # $ , . - _
-function wppa_alphadec( $string, $extra = '', $indicate = false ) {
-static $allowed_dflt;
-static $allowed_extra;
+function wppa_alphadec( $string, $extra = [], $fill = '*' ) {
 
 	if ( is_array( $string ) ) {
 		wppa_log('err', 'wppa_alpgadec() called with an array' );
 		return '';
 	}
 
-	if ( ! $allowed_dflt ) {
-		$allowed_dflt = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',
-						 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
-						 '0','1','2','3','4','5','6','7','8','9'];
-		$allowed_extra = ['-','_','#','$','@',',','.',' '];
+	$allowed_dflt = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',
+					 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
+					 '0','1','2','3','4','5','6','7','8','9'];
+	$allowed_symb = ['-','_','$',',','.',' '];
+	$allowed_accs = ['à','â','á','ä','è','ê','é','ë'];
+
+	if ( ! is_array( $extra ) ) $extra = [$extra];
+
+	// See what categories to do
+	$do_dflt = true;
+	$do_symb = false;
+	$do_accs = false;
+	$do_extr = false;
+	foreach( $extra as $ex ) {
+		if ( $ex == 'symbols' || $ex == 'all' ) {
+			$do_symb = true;
+		}
+		if ( $ex == 'accents' || $ex == 'all' ) {
+			$do_accs = true;
+		}
+	}
+	if ( count( $extra ) ) {
+		$do_extr = true;
 	}
 
-	$check_against = $allowed_dflt;
-	if ( $extra != 'strict' ) {
-		$check_against = array_merge( $check_against, $allowed_extra );
-	}
-	if ( is_array( $extra ) ) {
-		$check_against = array_merge( $check_against, $extra );
-	}
-
+	// Now parse the string
 	$result = '';
 	$len = strlen( $string );
 	if ( $len ) {
 		$idx = 0;
 		while ( $idx < $len ) {
+			$r = '';
 			$char = substr( $string, $idx, 1 );
-			if ( in_array( $char, $check_against ) ) {
-				$result .= $char;
+
+			// dflt
+			if ( $r === '' && $do_dflt ) {
+				if ( in_array( $char, $allowed_dflt ) ) {
+					$r = $char;
+				}
 			}
-			elseif ( $indicate ) {
-				$result .= '*';
+
+			// symb
+			if ( $r === '' && $do_symb ) {
+				if ( in_array( $char, $allowed_symb ) ) {
+					$r = $char;
+				}
 			}
+
+			// accs
+			if ( $r === '' && $do_accs ) {
+				$char2 = substr( $string, $idx, 2 );
+				if ( in_array( $char2, $allowed_accs ) ) {
+					$r = $char2;
+					$idx++;
+				}
+			}
+
+			// extr
+			if ( $r === '' && $do_extr ) {
+				if ( in_array( $char, $extra ) ) {
+					$r = $char;
+				}
+			}
+
+			// not found?
+			if ( $r === '' ) {
+				$r = $fill;
+			}
+
+			$result .= $r;
 			$idx++;
 		}
+	}
+
+	if ( $string != $result ) {
+		wppa_log( 'dbg', 'wppa_alphadec called with string '.$string.' results in '.$result.' do sym = '.$do_symb.' do acc = '.$do_accs. 'extra = '.serialize($extra) );
 	}
 
 	return $result;

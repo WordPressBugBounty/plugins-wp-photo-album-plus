@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * display a slideshow in the sidebar
-* Version: 9.3.09.001
+* Version: 9.3.10.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -140,7 +140,7 @@ class SlideshowWidget extends WP_Widget {
 		}
 		$result .= $widget_content . $after_widget;
 
-	/*	wppa_  */ echo( $result ); //, ['needjs' => true] );
+		echo( $result ); //, ['needjs' => true] ); // do not use wppa_echo, it deletes after svg
 		wppa_echo( wppa_widget_timer( 'show', $widget_title ) );
 
 		// Cache?

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level wpdb routines that add new records
-* Version 9.3.06.001
+* Version 9.3.10.001
 *
 */
 
@@ -31,7 +31,7 @@ global $wppa_session;
 	if ( stripos( $_SERVER['REQUEST_URI'], '/robots.txt' ) !== false ) {
 		$is_robot = true;
 	}
-	
+
 	$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 	if ( strlen( $agent ) > 200 ) $agent = substr( $agent, 0, 200 ) . '...';
 
@@ -324,7 +324,7 @@ global $wpdb;
 
 	$data['name'] 			= trim( $data['name'] );
 	$data['description'] 	= strip_shortcodes( wppa_filter_html( $data['description'] ) );
-	$data['sname'] 			= wppa_name_slug( $data['sname'] );
+	$data['sname'] 			= wppa_name_slug( $data['name'] );
 	$data['tags'] 			= str_replace( '-none-,', '', $data['tags'] );
 	$sdtm = $wpdb->get_var( $wpdb->prepare( "SELECT scheduledtm FROM $wpdb->wppa_albums WHERE id = %d", $data['album'] ) );
 	if ( $sdtm ) {

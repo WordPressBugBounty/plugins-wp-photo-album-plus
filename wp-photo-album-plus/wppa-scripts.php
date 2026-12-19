@@ -4,7 +4,7 @@
 *
 * This file contains all functions for activating javascript
 *
-* Version 9.3.06.001
+* Version 9.3.10.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -515,7 +515,7 @@ global $wppa_js_page_data;
 global $wppa_script_open;
 
 	// Do it
-	if ( wppa_is_caching() || $now || defined( 'DOING_AJAX' ) || wppa_in_widget() ) {
+	if ( wppa_is_caching() || $now || defined( 'DOING_AJAX' ) ) { //|| wppa_in_widget() ) {
 
 		if ( $needready) {
 			wppa_out( '<script>jQuery(document).ready(function(){' . $txt . '})</script>' );

@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * display the last uploaded photos
-* Version 9.3.00.001
+* Version 9.3.10.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -69,7 +69,7 @@ class LasTenWidget extends WP_Widget {
 				$albs = $wpdb->get_col( "SELECT id FROM $wpdb->wppa_albums WHERE a_parent = 0" );
 				$album = '';
 				foreach ( $albs as $alb ) {
-					$album .= '.' . $alb['id'];
+					$album .= '.' . $alb;
 				}
 				$album = ltrim( $album, '.' );
 				if ( $subs ) {
@@ -100,7 +100,7 @@ class LasTenWidget extends WP_Widget {
 			$albarr = $album ? explode( ',', $album ) : array();
 			$placeholders = implode( ',', array_fill( 0, count( $albarr ), '%d' ) );
 			if ( $album ) {
-				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE %i >= %d AND album IN ($placeholders) ORDER BY %i DESC LIMIT %d", array_merge( $ob, $tm, $albarr, $ob, $max ) ), ARRAY_A );
+				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE %i >= %d AND album IN ($placeholders) ORDER BY %i DESC LIMIT %d", array_merge( (array)$ob, (array)$tm, $albarr, (array)$ob, (array)$max ) ), ARRAY_A );
 			}
 			else {
 				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE %i >= %d AND album > 0 ORDER BY %i DESC LIMIT %d", $ob, $tm, $ob, $max), ARRAY_A );
@@ -108,7 +108,9 @@ class LasTenWidget extends WP_Widget {
 		}
 		else {
 			if ( $album ) {
-				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN ($placeholders) ORDER BY %i DESC LIMIT %d", $ob, $max ), ARRAY_A );
+				$albarr = $album ? explode( ',', $album ) : array();
+				$placeholders = implode( ',', array_fill( 0, count( $albarr ), '%d' ) );
+				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN ($placeholders) ORDER BY %i DESC LIMIT %d", array_merge( $albarr, (array)$ob, (array)$max ) ), ARRAY_A );
 			}
 			else {
 				$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 ORDER BY %i DESC LIMIT %d", $ob, $max ), ARRAY_A );

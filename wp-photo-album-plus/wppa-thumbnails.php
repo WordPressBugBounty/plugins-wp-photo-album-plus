@@ -5,7 +5,7 @@
 * Various funcions to display a thumbnail image
 * Contains all possible frontend thumbnail types
 *
-* Version: 9.3.04.002
+* Version: 9.3.10.001
 *
 */
 
@@ -1226,11 +1226,11 @@ function wppa_get_the_widget_thumb( $type, $image, $album, $display, $link, $tit
 			<a href="' . esc_url( $link['url'] ) . '" title="' . esc_attr( $title ) . '" target="' . esc_attr( $link['target'] ) . '">';
 				if ( $display == 'thumbs' ) {
 					if ( $is_video ) {
-						$result .= wppa_get_video_html( ['id' => $id, 'tagid' => 'i-'.$xid.'-'.$mocc, 'alt' => wppa_alt($id), 'title' => $title, 'style' => $imgstyle_a['style'].'cursor:pointer;',
+						$result .= wppa_get_video_html( ['id' => $id, 'tagid' => 'i-'.$xid.'-'.$mocc, 'alt' => wppa_alt($id), 'title' => $title, 'style' => $imgstyle_a['style'].'cursor:pointer;max-width:100%;max-height:100%;',
 														 'controls' => false, 'onmouseover' => $onmouseover, 'onmouseout' => $onmouseout] );
 					}
 					else {
-						$result .= wppa_html_tag( 'img', ['id' => 'i-'.$xid.'-'.$mocc, 'title' => $title, 'src' => $imgurl, 'style' => $imgstyle_a['style'].'cursor:pointer;',
+						$result .= wppa_html_tag( 'img', ['id' => 'i-'.$xid.'-'.$mocc, 'title' => $title, 'src' => $imgurl, 'style' => $imgstyle_a['style'].'cursor:pointer;max-width:100%;max-height:100%;',
 														  'width' => $thumb['thumbx'], 'height' => $thumb['thumby'],
 														  'alt' => wppa_alt($id), 'onmouseover' => $onmouseover, 'onmouseout' => $onmouseout] );
 					}

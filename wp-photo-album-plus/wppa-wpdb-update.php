@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level wpdb routines that update records
-* Version: 9.3.05.002
+* Version: 9.3.10.001
 *
 */
 
@@ -696,7 +696,7 @@ global $wpdb;
 			}
 		}
 		if ( count( $did ) ) {
-			wppa_log( ( defined( 'DOING_CRON' ) ? 'cron' : 'dbg' ), 'Did fix sizes '.implode( ', ', $did ).' for '.$id );
+//			wppa_log( ( defined( 'DOING_CRON' ) ? 'cron' : 'dbg' ), 'Did fix sizes '.implode( ', ', $did ).' for '.$id );
 		}
 	}
 

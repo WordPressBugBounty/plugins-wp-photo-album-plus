@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains functions for sanitizing and formatting user input
-* Version: 9.3.09.001
+* Version: 9.3.10.001
 *
 */
 
@@ -279,6 +279,7 @@ function wppa_get_get_filter( $name ) {
 		case 'page':
 		case 'slug':
 		case 'shortcode':
+		case 'user-name': // user supplied photo name
 			$result = 'text';
 			break;
 
@@ -443,7 +444,7 @@ function wppa_get( $xname, $default = false, $filter = false, $strict = false ) 
 
 		case 'alpha':
 			$value = isset( $_REQUEST[$key] ) ? sanitize_text_field( wp_unslash( $_REQUEST[$key] ) ) : '';
-			$value = wppa_alphadec( $value );
+			$value = wppa_alphadec( $value, ['-','_'] );
 			return $value;
 			break;
 

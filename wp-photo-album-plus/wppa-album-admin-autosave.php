@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * create, edit and delete albums
-* Version 9.3.03.002
+* Version 9.3.10.001
 *
 */
 
@@ -128,7 +128,7 @@ static $cache;
 
 		// Check nonce field
 		if ( ! wp_verify_nonce( wppa_get( 'nonce' ), 'wppa-nonce' ) ) {
-			wp_die('Security check failure 1');
+			wp_die( 'Security check failure 1' );
 		}
 
 		// Get the edit id

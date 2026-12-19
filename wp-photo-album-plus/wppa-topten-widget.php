@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * display the top rated photos
-* Version 9.3.00.001
+* Version 9.3.10.001
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit();
@@ -101,7 +101,7 @@ class TopTenWidget extends WP_Widget {
 				$album = '';
 				if ( $temp ) {
 					foreach( $temp as $t ) {
-						$album .= '.' . $t['id'];
+						$album .= '.' . $t;
 					}
 					$album = ltrim( $album, '.' );
 				}
@@ -123,21 +123,21 @@ class TopTenWidget extends WP_Widget {
 
 					case 'rating_count':
 						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s)
-												  AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+												  AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 					case 'views':
 						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s)
-												  AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+												  AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 			//		case 'mean_rating':
 					default:
 						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s)
-												  AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+												  AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 				}
@@ -147,24 +147,24 @@ class TopTenWidget extends WP_Widget {
 				switch ( $instance['sortby'] ) {
 
 					case 'rating_count':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) %s
-												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) $non_zero
+												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 					case 'views':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) %s
-												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) $non_zero
+												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 					case 'mean_rating':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) %s
-												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) $non_zero
+												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 
 				//	case 'dlcount':
 					default:
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) %s
-												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album IN (%s) $non_zero
+												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $album, $max ), ARRAY_A );
 						break;
 				}
 			}
@@ -177,24 +177,24 @@ class TopTenWidget extends WP_Widget {
 				switch ( $instance['sortby'] ) {
 
 					case 'rating_count':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 					case 'views':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 					case 'mean_rating':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 				//	case 'dlcount':
 					default:
-						$query = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') %s
-												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$query = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 AND status IN ('gold', 'silver', 'bronze') $non_zero
+												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 				}
 			}
@@ -203,24 +203,24 @@ class TopTenWidget extends WP_Widget {
 				switch ( $instance['sortby'] ) {
 
 					case 'rating_count':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 %s
-												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 $non_zero
+												  ORDER BY rating_count DESC, mean_rating DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 					case 'views':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 %s
-												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 $non_zero
+												  ORDER BY views DESC, mean_rating DESC, rating_count DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 					case 'mean_rating':
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 %s
-												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 $non_zero
+												  ORDER BY mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 				//	case 'dlcount':
 					default:
-						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 %s
-												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $non_zero, $max ), ARRAY_A );
+						$thumbs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $wpdb->wppa_photos WHERE album > 0 $non_zero
+												  ORDER BY dlcount DESC, mean_rating DESC, rating_count DESC, views DESC LIMIT %d", $max ), ARRAY_A );
 						break;
 
 				}

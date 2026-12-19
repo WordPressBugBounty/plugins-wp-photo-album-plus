@@ -5,7 +5,7 @@
 * Contains wrappers for standard php functions
 * For security and bug reasons
 *
-* Version 9.3.01.001
+* Version 9.3.10.001
 *
 */
 
@@ -1019,6 +1019,8 @@ function wppa_allowed_tags( $flags = ['return' => false, 'keeplinebreaks' => fal
 			),
 		'path' => array(
 			'd' => true,
+			'stroke-linejoin' => true,
+			'stroke-width' => true,
 			),
 		'rect' => array(
 			'width' => true,

@@ -4,7 +4,7 @@
 *
 * Contains all the slideshow high level functions
 *
-* Version 9.3.06.001
+* Version 9.3.10.001
 *
 */
 
@@ -483,12 +483,14 @@ function wppa_slide_frame( $thumbs ) {
 	else $pause = '';
 
 	// There are still users who turn off javascript...
+	/* */
 	wppa_out( '
 	<noscript style="text-align:center">
 		<span style="color:red">' .
 			__( 'To see the full size images, you need to enable javascript in your browser.', 'wp-photo-album-plus' ) . '
 		</span>
 	</noscript>' );
+	/* */
 
 	$mcw = wppa_get_container_width();
 	$icw = wppa_opt( 'initial_colwidth' );
