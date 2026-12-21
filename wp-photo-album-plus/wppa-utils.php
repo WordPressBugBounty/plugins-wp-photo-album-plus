@@ -3,7 +3,7 @@
 * Package: wp-photo-album-plus
 *
 * Contains low-level utility routines
-* Version: 9.3.10.001
+* Version: 9.3.10.002
 *
 */
 
@@ -6609,7 +6609,7 @@ function wppa_alphadec( $string, $extra = [], $fill = '*' ) {
 					 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
 					 '0','1','2','3','4','5','6','7','8','9'];
 	$allowed_symb = ['-','_','$',',','.',' '];
-	$allowed_accs = ['à','â','á','ä','è','ê','é','ë'];
+	$allowed_accs = ['à','â','á','ä','è','ê','é','ë','å','æ'];
 
 	if ( ! is_array( $extra ) ) $extra = [$extra];
 
@@ -6677,10 +6677,6 @@ function wppa_alphadec( $string, $extra = [], $fill = '*' ) {
 			$result .= $r;
 			$idx++;
 		}
-	}
-
-	if ( $string != $result ) {
-		wppa_log( 'dbg', 'wppa_alphadec called with string '.$string.' results in '.$result.' do sym = '.$do_symb.' do acc = '.$do_accs. 'extra = '.serialize($extra) );
 	}
 
 	return $result;
